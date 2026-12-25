@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>ATSUKI : Kami no Tō Senki</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="ATSUKI - jeu action RPG"></canvas>
+
+  <div id="title" class="title-screen">
+    <div class="sun"></div>
+    <div class="title-kana">アツキ</div>
+    <h1>ATSUKI</h1>
+    <h2>KAMI NO TŌ SENKI</h2>
+    <p class="subtitle">La tour porte encore ton sang</p>
+    <button id="startBtn" class="title-button">COMMENCER</button>
+    <button id="continueBtn" class="title-button secondary">CONTINUER</button>
+  </div>
+
+  <div id="dialogue" class="dialogue hidden"><div id="speaker"></div><div id="dialogueText"></div><div class="dialogue-next">▶</div></div>
+  <div id="toast" class="toast"></div>
+  <div id="hud" class="hud hidden">
+    <div class="hud-left">
+      <div class="portrait"><canvas id="portrait" width="56" height="56"></canvas></div>
+      <div><div class="hero-name">ATSUKI <span id="level">LV 1</span></div><div class="bar hp"><i id="hpBar"></i></div><div class="numbers"><span id="hpText">120/120</span></div></div>
+    </div>
+    <div class="gems" id="hudGems"><span>◇</span><span>◇</span><span>◇</span></div>
+  </div>
+  <div id="crosshair" class="crosshair hidden"><span>·</span></div>
+
+  <div id="pause" class="pause hidden">
+    <aside>
+      <div class="menu-brand"><small>ATSUKI</small><b>MENU</b></div>
+      <button class="menu-tab active" data-tab="story">Chronique / Histoire</button>
+      <button class="menu-tab" data-tab="equip">Équipement</button>
+      <button class="menu-tab" data-tab="skills">Compétences / Arts</button>
+      <button class="menu-tab" data-tab="items">Inventaire</button>
+      <button class="menu-tab" data-tab="gems">Joyaux Sacrés</button>
+      <button class="menu-tab" data-tab="map">Grande Plaine</button>
+      <button class="menu-tab" data-tab="settings">Réglages</button>
+    </aside>
+    <main id="menuPanel"></main>
+  </div>
+
+  <div id="touch" class="touch hidden">
+    <div id="stick" class="stick"><div id="stickKnob"></div></div>
+    <div class="touch-actions">
+      <button id="touchDash" class="round">⇢<small>DASH</small></button>
+      <button id="touchSkill" class="round skill">✦<small>ART</small></button>
+      <button id="touchAttack" class="round attack">斬<small>ATTAQUE</small></button>
+      <button id="touchGuard" class="round guard">盾<small>GARDE</small></button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
